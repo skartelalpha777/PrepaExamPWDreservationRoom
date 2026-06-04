@@ -47,6 +47,7 @@
 								<strong>Ajouté le :</strong>
 								{{ show.createdIn ? show.createdIn|date('d/m/Y') : '' }}
 							</p>
+							<a href="{{path('app_show_representations',{'id':show.id})}}" > Afficher la liste des representations  </a>
 						</div>
 
 						<div class="card-footer bg-white d-flex justify-content-between align-items-center  pb-3">

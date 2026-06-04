@@ -3,8 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\Representation;
+use App\Entity\Show;
 use App\Form\RepresentationType;
 use App\Repository\RepresentationRepository;
+use App\Repository\ShowRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,6 +16,16 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/representation')]
 final class RepresentationController extends AbstractController
 {
+    #[Route('/show/{id<\d+>}', name: 'app_show_representations', methods: ['GET'])]
+    public function showRepresentations(int $id, ShowRepository $showRepository): Response
+    {
+        $show = $showRepository->find($id);
+    
+        return $this->render('representation/index.html.twig', [
+            'show' => $show,
+            'representations' => $show->getRepresentations(),
+        ]);
+    }
     #[Route(name: 'app_representation_index', methods: ['GET'])]
     public function index(RepresentationRepository $representationRepository): Response
     {
